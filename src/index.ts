@@ -47,6 +47,36 @@ export type {
 } from './components/inputs';
 
 export {
+  GlassTabRow,
+  GlassTab,
+  GlassSegmentedButtonRow,
+  GlassSegmentedButton,
+  GlassNavigationRail,
+  GlassNavigationRailItem,
+  GlassNavigationDrawer,
+  GlassNavigationDrawerItem,
+  GlassBottomAppBar,
+  GlassCollapsibleTopBar,
+  GlassAdaptiveNavigation,
+  GlassScaffold,
+} from './components/navigation';
+export type {
+  GlassTabRowProps,
+  GlassTabProps,
+  GlassSegmentedButtonRowProps,
+  GlassSegmentedButtonProps,
+  GlassNavigationRailProps,
+  GlassNavigationRailItemProps,
+  GlassNavigationDrawerProps,
+  GlassNavigationDrawerItemProps,
+  GlassBottomAppBarProps,
+  GlassCollapsibleTopBarProps,
+  GlassAdaptiveNavItem,
+  GlassAdaptiveNavigationProps,
+  GlassScaffoldProps,
+} from './components/navigation';
+
+export {
   GlassButton,
   GlassIconButton,
   GlassCard,

@@ -18,10 +18,10 @@ export function springTo(
   dampingRatio: number,
   stiffness: number,
   useNativeDriver = false,
-  onDone?: () => void,
+  onDone?: (finished: boolean) => void,
 ) {
   Animated.spring(value, { toValue, useNativeDriver, ...springConfig(dampingRatio, stiffness) }).start(
-    onDone ? () => onDone() : undefined,
+    onDone ? (r) => onDone(r.finished) : undefined,
   );
 }
 
