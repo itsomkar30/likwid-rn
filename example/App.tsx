@@ -22,12 +22,14 @@ import { BasicsScreen } from './screens/Basics';
 import { InputsScreen } from './screens/Inputs';
 import { NavigationScreen } from './screens/Navigation';
 import { OverlaysScreen } from './screens/Overlays';
+import { ContentScreen } from './screens/Content';
 
 const TABS: (GlassNavItem & { title: string; iconName: GlassIconName })[] = [
   { label: 'Basics', title: 'Basics', iconName: 'home' },
   { label: 'Inputs', title: 'Inputs', iconName: 'search' },
   { label: 'Navigate', title: 'Navigation', iconName: 'menu' },
   { label: 'Overlays', title: 'Overlays', iconName: 'add' },
+  { label: 'Content', title: 'Content', iconName: 'profile' },
 ];
 
 export default function App() {
@@ -89,6 +91,7 @@ export default function App() {
             )}
             {tab === 1 && <InputsScreen />}
             {tab === 2 && <NavigationScreen />}
+            {tab === 4 && <ContentScreen />}
             {tab === 3 && <OverlaysScreen onDialog={() => setDialog(true)} onSheet={() => setSheet(true)} onSnack={() => setSnack(true)} />}
           </ScrollView>
 

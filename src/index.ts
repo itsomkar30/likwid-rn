@@ -96,12 +96,36 @@ export type {
 } from './components/overlays';
 
 export {
+  GlassListItem,
+  GlassAvatar,
+  GlassSmallAvatar,
+  GlassLargeAvatar,
+  GlassCarousel,
+  GlassCarouselItem,
+  GlassFloatingActionButton,
+  GlassSmallFloatingActionButton,
+  GlassLargeFloatingActionButton,
+  GlassExtendedFloatingActionButton,
+} from './components/content';
+export type {
+  GlassListItemProps,
+  GlassAvatarProps,
+  GlassCarouselProps,
+  GlassCarouselItemProps,
+  GlassFabProps,
+  GlassExtendedFabProps,
+} from './components/content';
+
+export {
   GlassButton,
   GlassIconButton,
   GlassCard,
   GlassChip,
+  GlassFilterChip,
+  GlassInputChip,
   GlassBadge,
   GlassDivider,
+  GlassVerticalDivider,
   GlassTopBar,
   GlassSwitch,
   GlassSearchBar,
@@ -112,6 +136,8 @@ export type {
   GlassIconButtonProps,
   GlassCardProps,
   GlassChipProps,
+  GlassFilterChipProps,
+  GlassInputChipProps,
   GlassBadgeProps,
   GlassTopBarProps,
   GlassSwitchProps,
