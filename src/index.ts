@@ -77,6 +77,25 @@ export type {
 } from './components/navigation';
 
 export {
+  GlassDialog,
+  GlassAlertDialog,
+  GlassBottomSheet,
+  GlassSnackbar,
+  GlassTooltip,
+  GlassDropdownMenu,
+  GlassDropdownMenuItem,
+} from './components/overlays';
+export type {
+  GlassDialogProps,
+  GlassAlertDialogProps,
+  GlassBottomSheetProps,
+  GlassSnackbarProps,
+  GlassTooltipProps,
+  GlassDropdownMenuProps,
+  GlassDropdownMenuItemProps,
+} from './components/overlays';
+
+export {
   GlassButton,
   GlassIconButton,
   GlassCard,

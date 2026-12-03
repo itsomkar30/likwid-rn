@@ -1,7 +1,11 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Pressable, ScrollView, StatusBar, StyleSheet, Text, View } from 'react-native';
 import {
+  GlassAlertDialog,
   GlassBadge,
+  GlassBottomSheet,
+  GlassButton,
+  GlassSnackbar,
   GlassIcon,
   GlassNavBar,
   GlassNavigationDrawer,
@@ -17,11 +21,13 @@ import { Backdrop, type BackdropName } from './Backdrops';
 import { BasicsScreen } from './screens/Basics';
 import { InputsScreen } from './screens/Inputs';
 import { NavigationScreen } from './screens/Navigation';
+import { OverlaysScreen } from './screens/Overlays';
 
 const TABS: (GlassNavItem & { title: string; iconName: GlassIconName })[] = [
   { label: 'Basics', title: 'Basics', iconName: 'home' },
   { label: 'Inputs', title: 'Inputs', iconName: 'search' },
   { label: 'Navigate', title: 'Navigation', iconName: 'menu' },
+  { label: 'Overlays', title: 'Overlays', iconName: 'add' },
 ];
 
 export default function App() {
@@ -30,7 +36,16 @@ export default function App() {
   const [taps, setTaps] = useState(0);
   const [bg, setBg] = useState<BackdropName>('aurora');
   const [drawer, setDrawer] = useState(false);
+  const [dialog, setDialog] = useState(false);
+  const [sheet, setSheet] = useState(false);
+  const [snack, setSnack] = useState(false);
   const statusBar = StatusBar.currentHeight ?? 0;
+
+  useEffect(() => {
+    if (!snack) return;
+    const id = setTimeout(() => setSnack(false), 2800);
+    return () => clearTimeout(id);
+  }, [snack]);
 
   const pick = (i: number) => {
     setTab(i);
@@ -74,6 +89,7 @@ export default function App() {
             )}
             {tab === 1 && <InputsScreen />}
             {tab === 2 && <NavigationScreen />}
+            {tab === 3 && <OverlaysScreen onDialog={() => setDialog(true)} onSheet={() => setSheet(true)} onSnack={() => setSnack(true)} />}
           </ScrollView>
 
           <View style={styles.top} pointerEvents="box-none">
@@ -90,6 +106,28 @@ export default function App() {
           </View>
 
           <GlassNavBar items={TABS} selectedIndex={tab} onSelect={setTab} glassType={type === 'frosted' ? 'frosted' : 'liquid'} />
+
+          {snack && (
+            <View style={styles.snack} pointerEvents="box-none">
+              <GlassSnackbar message="Saved to your library" action={<Text style={styles.snackAction} onPress={() => setSnack(false)}>UNDO</Text>} />
+            </View>
+          )}
+
+          <GlassBottomSheet visible={sheet} onDismissRequest={() => setSheet(false)} bottomInset={24}>
+            <Text style={styles.sheetTitle}>Share</Text>
+            <Text style={styles.sheetBody}>Drag the handle down, or tap outside, to close this sheet.</Text>
+            <View style={{ height: 12 }} />
+            <GlassButton title="Copy link" onPress={() => setSheet(false)} />
+          </GlassBottomSheet>
+
+          <GlassAlertDialog
+            visible={dialog}
+            onDismissRequest={() => setDialog(false)}
+            title="Delete photo?"
+            text="This glass dialog bends the screen behind it. You can't undo this."
+            dismissButton={<GlassButton title="Cancel" onPress={() => setDialog(false)} />}
+            confirmButton={<GlassButton title="Delete" contentColor="#FF5252" onPress={() => setDialog(false)} />}
+          />
         </GlassNavigationDrawer>
       </LiquidGlassHost>
     </GlassTheme>
@@ -98,5 +136,9 @@ export default function App() {
 
 const styles = StyleSheet.create({
   top: { position: 'absolute', top: 0, left: 0, right: 0 },
+  snack: { position: 'absolute', left: 16, right: 16, bottom: 150, alignItems: 'center' },
+  snackAction: { color: '#90CAF9', fontWeight: '700', paddingLeft: 8 },
+  sheetTitle: { color: 'white', fontSize: 20, fontWeight: '700', marginBottom: 4 },
+  sheetBody: { color: 'rgba(255,255,255,0.85)', fontSize: 14, lineHeight: 20 },
   drawerTitle: { color: 'white', fontSize: 22, fontWeight: '700', paddingHorizontal: 32, paddingVertical: 16 },
 });
