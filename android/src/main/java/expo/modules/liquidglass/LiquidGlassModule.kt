@@ -56,6 +56,15 @@ class LiquidGlassModule : Module() {
             Prop("pressScale") { view: GlassSurfaceView, v: Boolean -> view.setPressScale(v) }
         }
 
+        View(GlassIconView::class) {
+            Name("GlassIcon")
+            Prop("paths") { view: GlassIconView, v: List<String> -> view.setPaths(v) }
+            Prop("color") { view: GlassIconView, v: Int -> view.setColorInt(v) }
+            Prop("viewBox") { view: GlassIconView, v: Float -> view.setViewBox(v) }
+            Prop("strokeWidth") { view: GlassIconView, v: Float -> view.setStrokeUnits(v) }
+            Prop("filled") { view: GlassIconView, v: Boolean -> view.setFilled(v) }
+        }
+
         View(GlassNavBarView::class) {
             Name("GlassNavBar")
             Events("onTabSelect", "onActiveChange", "onBarLayout")

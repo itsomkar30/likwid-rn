@@ -59,6 +59,16 @@ export const NativeGlassSurface: ComponentType<NativeGlassSurfaceProps> =
 export const NativeGlassNavBar: ComponentType<NativeNavBarProps> =
   requireNativeViewManager<NativeNavBarProps>(MODULE, 'GlassNavBar');
 
+export interface NativeGlassIconProps extends ViewProps {
+  paths: string[];
+  color: number;
+  viewBox: number;
+  strokeWidth: number;
+  filled: boolean;
+}
+export const NativeGlassIcon: ComponentType<NativeGlassIconProps> =
+  requireNativeViewManager<NativeGlassIconProps>(MODULE, 'GlassIcon');
+
 export interface LiquidGlassNativeModule {
   apiLevel: number;
   getAccessibilityState(): { highContrast: boolean; reduceMotion: boolean; powerSave: boolean };
