@@ -67,15 +67,30 @@ The `background` can be any React Native content, including a `ScrollView`. Scro
 
 ## Components
 
-`GlassSurface` (build your own), `GlassButton`, `GlassIconButton`, `GlassCard`, `GlassChip`, `GlassBadge`, `GlassDivider`, `GlassTopBar`, `GlassSwitch`, `GlassSearchBar`, `GlassNavBar`.
+The full widget set of the native library, same sizes and spring animations.
+
+| Group | Widgets |
+|---|---|
+| Base | `GlassSurface` (build your own), `GlassCard`, `GlassDivider`, `GlassVerticalDivider` |
+| Buttons | `GlassButton`, `GlassIconButton`, `GlassIconToggleButton`, `GlassFloatingActionButton` (+ `Small`, `Large`, `Extended`) |
+| Inputs | `GlassSlider`, `GlassRangeSlider`, `GlassCheckbox`, `GlassRadioButton`, `GlassSwitch`, `GlassTextField`, `GlassSearchBar` |
+| Progress | `GlassLinearProgressIndicator`, `GlassCircularProgressIndicator` (both determinate or indeterminate) |
+| Chips & badges | `GlassChip`, `GlassFilterChip`, `GlassInputChip`, `GlassBadge`, `GlassAvatar` (+ `Small`, `Large`) |
+| Navigation | `GlassNavBar`, `GlassTabRow` / `GlassTab`, `GlassSegmentedButtonRow` / `GlassSegmentedButton`, `GlassNavigationRail`, `GlassNavigationDrawer`, `GlassBottomAppBar`, `GlassTopBar`, `GlassCollapsibleTopBar`, `GlassAdaptiveNavigation`, `GlassScaffold` |
+| Overlays | `GlassDialog`, `GlassAlertDialog`, `GlassBottomSheet`, `GlassSnackbar`, `GlassTooltip`, `GlassDropdownMenu` |
+| Content | `GlassListItem`, `GlassCarousel` / `GlassCarouselItem` |
+| Icons | `GlassIcon` |
+
+Overlays (dialog, sheet, drawer) fill their parent, so render them inside the `LiquidGlassHost`, after your content.
 
 ### Nav bar
 
 ```tsx
 <GlassNavBar
   items={[
-    { label: 'Home', icon: (c) => <HomeIcon color={c} /> },
-    { label: 'Search', icon: (c) => <SearchIcon color={c} /> },
+    { label: 'Home', iconName: 'home' },
+    { label: 'Search', iconName: 'search' },
+    { label: 'Saved', icon: (c) => <MyIcon color={c} /> },   // or bring your own icon
   ]}
   selectedIndex={tab}
   onSelect={setTab}
@@ -84,6 +99,15 @@ The `background` can be any React Native content, including a `ScrollView`. Scro
 ```
 
 Render it inside `LiquidGlassHost`, after your content. Tap a tab, or press and drag the glass lens across the bar. It only takes touches inside the bar.
+
+### Icons
+
+`GlassIcon` draws crisp vector icons natively, with no extra library. Built in: `home`, `search`, `favorite`, `profile` (the exact icons of the native library) plus `check`, `close`, `back`, `forward`, `menu`, `add`, `more`. Or pass your own SVG path data:
+
+```tsx
+<GlassIcon name="home" size={26} color="white" />
+<GlassIcon paths={['M12 4 L20 20 L4 20 Z']} viewBox={24} strokeWidth={2} />
+```
 
 ## Theme
 
@@ -110,12 +134,23 @@ const a = useGlassAccessibility();      // { highContrast, reduceMotion, powerSa
 <GlassButton glassStyle={{ enableShader: !a.shouldDisableShader && !a.shouldReduceEffects }} />
 ```
 
-## Known limits (v0.1)
+## Known limits
 
 - Shadows draw outside the widget's bounds. An ancestor with `overflow: 'hidden'` will clip them.
 - Glass refracts only what is inside `background`. Other siblings are not captured.
 - Scale/rotate transforms on ancestors of a glass surface are not accounted for when aligning the refraction.
-- Not yet ported from the native library: slider, text field, dialog, bottom sheet, drawer, rail, tab row, segmented button, carousel, snackbar, tooltip, dropdown menu. Use `GlassSurface` to build them in the meantime.
+- Give long `<Text>` inside a glass surface a definite width (`width: '100%'`) when the surface itself is sized by its content. Otherwise React Native can paint a stale text layout.
+
+### Small differences from the native library
+
+- `GlassSlider` / `GlassRangeSlider`: the coloured active track is drawn on top of the glass so it is visible. The native one draws it underneath.
+- `GlassTooltip` floats above its anchor. The native one overlaps the anchor's top edge.
+- `GlassChip` has an optional `selected` tint that the native chip does not have. `GlassFilterChip` behaves exactly like the native one (tick only).
+- `GlassDropdownMenu` is an in-layout view (position it with `style`), like the native one. It does not close on an outside tap by itself.
+
+## Verified
+
+Run on an Android 17 (API 37) emulator and compared side by side with the native sample app on the same backdrop: edge refraction, rim light, body sheen, shadows, nav bar droplet and icons look the same. The tilt rim light was checked by tilting the virtual device on all four sides. Not yet tested: API 31-32 and older tiers, release builds, a physical device.
 
 ## Example app
 
