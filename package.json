@@ -1,0 +1,53 @@
+{
+  "name": "@itsomkar30/react-native-liquidglass",
+  "version": "0.1.0",
+  "description": "iOS-style liquid glass for React Native and Expo on Android: real-time AGSL refraction, blur, dispersion, rim light and gyro-driven specular highlights.",
+  "main": "build/index.js",
+  "react-native": "src/index.ts",
+  "types": "build/index.d.ts",
+  "files": [
+    "build",
+    "android",
+    "!android/build",
+    "!android/.gradle",
+    "src",
+    "expo-module.config.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "clean": "node -e \"require('fs').rmSync('build',{recursive:true,force:true})\"",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prepublishOnly": "npm run clean && npm run build"
+  },
+  "keywords": [
+    "react-native",
+    "expo",
+    "android",
+    "liquid-glass",
+    "glassmorphism",
+    "agsl",
+    "blur",
+    "refraction",
+    "ui"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/itsomkar30/likwid-npm.git"
+  },
+  "author": "Omkar Prabhudesai",
+  "license": "Apache-2.0",
+  "peerDependencies": {
+    "expo": "*",
+    "react": "*",
+    "react-native": "*"
+  },
+  "devDependencies": {
+    "@types/react": "~19.3.0",
+    "expo": "~58.1.1",
+    "react": "19.3.0",
+    "react-native": "0.88.1",
+    "typescript": "~6.0.3"
+  }
+}
