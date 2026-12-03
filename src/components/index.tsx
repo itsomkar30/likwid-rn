@@ -16,8 +16,8 @@ import { GlassSurface } from '../GlassSurface';
 import type { LiquidGlassStyle } from '../style';
 import { useGlassTheme } from '../theme';
 
-/** How much a disabled widget's content is faded. Applied to the content, never the glass. */
-export const DISABLED_CONTENT_ALPHA = 0.45;
+import { DISABLED_CONTENT_ALPHA } from './shared';
+export { DISABLED_CONTENT_ALPHA };
 
 interface CommonProps {
   glassStyle?: LiquidGlassStyle;

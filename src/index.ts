@@ -26,6 +26,27 @@ export { useGlassAccessibility } from './accessibility';
 export type { GlassAccessibilityState } from './accessibility';
 
 export {
+  GlassSlider,
+  GlassRangeSlider,
+  GlassCheckbox,
+  GlassRadioButton,
+  GlassTextField,
+  GlassLinearProgressIndicator,
+  GlassCircularProgressIndicator,
+  GlassIconToggleButton,
+} from './components/inputs';
+export type {
+  GlassSliderProps,
+  GlassRangeSliderProps,
+  GlassCheckboxProps,
+  GlassRadioButtonProps,
+  GlassTextFieldProps,
+  GlassLinearProgressProps,
+  GlassCircularProgressProps,
+  GlassIconToggleButtonProps,
+} from './components/inputs';
+
+export {
   GlassButton,
   GlassIconButton,
   GlassCard,
