@@ -18,10 +18,10 @@ import {
 import { BACKDROP_NAMES, Backdrop, type BackdropName } from './Backdrops';
 
 const ITEMS: GlassNavItem[] = [
-  { label: 'Home', icon: (c) => <Text style={[styles.icon, { color: c as string }]}>⌂</Text> },
-  { label: 'Search', icon: (c) => <Text style={[styles.icon, { color: c as string }]}>⌕</Text> },
-  { label: 'Favorites', icon: (c) => <Text style={[styles.icon, { color: c as string }]}>♥</Text> },
-  { label: 'Profile', icon: (c) => <Text style={[styles.icon, { color: c as string }]}>☺</Text> },
+  { label: 'Home', iconName: 'home' },
+  { label: 'Search', iconName: 'search' },
+  { label: 'Favorites', iconName: 'favorite' },
+  { label: 'Profile', iconName: 'profile' },
 ];
 
 export default function App() {

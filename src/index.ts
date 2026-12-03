@@ -4,6 +4,9 @@ export type { LiquidGlassHostProps } from './LiquidGlassHost';
 export { GlassSurface } from './GlassSurface';
 export type { GlassSurfaceProps } from './GlassSurface';
 
+export { GlassIcon, glassIconPaths } from './GlassIcon';
+export type { GlassIconName, GlassIconProps } from './GlassIcon';
+
 export { GlassNavBar } from './GlassNavBar';
 export type { GlassNavBarProps, GlassNavItem } from './GlassNavBar';
 

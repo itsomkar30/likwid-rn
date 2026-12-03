@@ -11,6 +11,7 @@ import {
   type StyleProp,
   type ViewStyle,
 } from 'react-native';
+import { GlassIcon, type GlassIconName } from './GlassIcon';
 import { useLiquidGlassStyle } from './LiquidGlassHost';
 import { NativeGlassNavBar, type BarRect } from './native';
 import { toColorInt } from './style';
@@ -18,8 +19,13 @@ import { toColorInt } from './style';
 /** A tab. `icon` receives the colour to use, so any component (SVG, font icon, image) works. */
 export interface GlassNavItem {
   label: string;
-  icon: (color: ColorValue) => ReactNode;
+  /** Built-in vector icon (home, search, favorite, profile...). Used when `icon` is not given. */
+  iconName?: GlassIconName;
+  icon?: (color: ColorValue) => ReactNode;
 }
+
+const renderIcon = (it: GlassNavItem, color: ColorValue) =>
+  it.icon ? it.icon(color) : it.iconName ? <GlassIcon name={it.iconName} size={26} color={color} /> : null;
 
 export interface GlassNavBarProps {
   items: GlassNavItem[];
@@ -89,7 +95,7 @@ export function GlassNavBar({
       <View style={styles.fallbackBar} pointerEvents="box-none">
         {items.map((it, i) => (
           <Pressable key={it.label} style={styles.item} onPress={() => onSelect(i)}>
-            {it.icon(contentColor)}
+            {renderIcon(it, contentColor)}
             {showLabels && <Text style={[styles.label, { color: contentColor }]}>{it.label}</Text>}
           </Pressable>
         ))}
@@ -124,8 +130,12 @@ export function GlassNavBar({
           ]}>
           {items.map((it, i) => (
             <Animated.View key={it.label} style={[styles.item, { opacity: fades[i] }]}>
-              {it.icon(contentColor)}
-              {showLabels && <Text style={[styles.label, { color: contentColor }]}>{it.label}</Text>}
+              {renderIcon(it, contentColor)}
+              {showLabels && (
+                <Text style={[styles.label, { color: contentColor, fontWeight: i === active ? '700' : '500' }]}>
+                  {it.label}
+                </Text>
+              )}
             </Animated.View>
           ))}
         </View>
