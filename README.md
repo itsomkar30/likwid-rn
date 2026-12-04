@@ -2,6 +2,7 @@
 
 [![npm](https://img.shields.io/npm/v/@itsomkar30/liquidglass)](https://www.npmjs.com/package/@itsomkar30/liquidglass)
 [![API](https://img.shields.io/badge/API-24%2B-brightgreen)](https://android-arsenal.com/api?level=24)
+[![Liquid Glass](https://img.shields.io/badge/Liquid%20Glass-API%2033%2B-blueviolet)](https://developer.android.com/about/versions/13)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue)](http://www.apache.org/licenses/LICENSE-2.0)
 
 A React Native and Expo library that brings iOS-style liquid glass effects to Android and iOS. On Android it is powered by real-time AGSL shaders (refraction, blur, dispersion and rim lighting, with zero image assets). On iOS it uses Apple's own Liquid Glass.
@@ -9,6 +10,8 @@ A React Native and Expo library that brings iOS-style liquid glass effects to An
 The React Native version of [`io.github.itsomkar30:liquidglass`](https://central.sonatype.com/artifact/io.github.itsomkar30/liquidglass). Same shaders, same widgets, same look.
 
 **35+ components** · **Android API 24+ and iOS** · **Expo and bare React Native**
+
+> **True liquid glass effect on Android needs API 33+ (Android 13 or newer).** That is where the AGSL shader runs: refraction, rim light, dispersion and the tilt highlight. On API 24-32 the app still works and looks consistent, but uses a simpler fallback (see [Fallback Behavior](#fallback-behavior)).
 
 ---
 
