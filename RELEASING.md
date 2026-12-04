@@ -40,3 +40,4 @@ Published versions of `@itsomkar30/liquidglass` come from the `release` branch. 
 |---|---|
 | 0.2.0 | First npm release. Full widget set of the native library, vector icons, tilt highlight, 3 Android quality tiers. |
 | 0.2.1 | README rewritten as a self-contained guide (repo is private). No code changes. |
+| 0.3.0 | iOS support: Apple Liquid Glass surfaces (iOS 26+, blur fallback), vector icons, glass nav bar. Android unchanged. |
