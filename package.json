@@ -34,7 +34,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/itsomkar30/likwid-npm.git"
+    "url": "git+https://github.com/itsomkar30/likwid-rn.git"
   },
   "author": "Omkar Prabhudesai",
   "license": "Apache-2.0",
