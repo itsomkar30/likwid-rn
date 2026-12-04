@@ -15,7 +15,7 @@ import {
   GlassLargeFloatingActionButton,
   GlassListItem,
   GlassSmallFloatingActionButton,
-} from '@itsomkar30/react-native-liquidglass';
+} from '@itsomkar30/liquidglass';
 import { ui } from './ui';
 
 const SLIDES = ['Aurora', 'Ocean', 'Forest', 'Sunset'];

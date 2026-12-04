@@ -13,7 +13,7 @@ import {
   GlassSlider,
   GlassTab,
   GlassTabRow,
-} from '@itsomkar30/react-native-liquidglass';
+} from '@itsomkar30/liquidglass';
 import { ui } from './ui';
 
 export function NavigationScreen() {

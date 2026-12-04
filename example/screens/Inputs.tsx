@@ -12,7 +12,7 @@ import {
   GlassSlider,
   GlassSwitch,
   GlassTextField,
-} from '@itsomkar30/react-native-liquidglass';
+} from '@itsomkar30/liquidglass';
 import { ui } from './ui';
 
 export function InputsScreen() {

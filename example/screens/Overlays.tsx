@@ -8,7 +8,7 @@ import {
   GlassIcon,
   GlassIconButton,
   GlassTooltip,
-} from '@itsomkar30/react-native-liquidglass';
+} from '@itsomkar30/liquidglass';
 import { ui } from './ui';
 
 interface Props {

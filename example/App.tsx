@@ -16,7 +16,7 @@ import {
   type GlassNavItem,
   type GlassIconName,
   type LiquidGlassType,
-} from '@itsomkar30/react-native-liquidglass';
+} from '@itsomkar30/liquidglass';
 import { Backdrop, type BackdropName } from './Backdrops';
 import { BasicsScreen } from './screens/Basics';
 import { InputsScreen } from './screens/Inputs';
@@ -56,7 +56,7 @@ export default function App() {
 
   return (
     <GlassTheme darkTheme>
-      <StatusBar translucent backgroundColor="transparent" barStyle="light-content" />
+      <StatusBar barStyle="light-content" />
       <LiquidGlassHost background={<Backdrop name={bg} />} glassStyle={{ type }}>
         <GlassNavigationDrawer
           drawerOpen={drawer}
