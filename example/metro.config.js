@@ -15,7 +15,7 @@ const escapedLibModules = path.join(libRoot, 'node_modules').replace(/[\\^$.*+?(
 config.resolver.blockList = [new RegExp(`${escapedLibModules}[\\\\/].*`)];
 config.resolver.nodeModulesPaths = [path.resolve(projectRoot, 'node_modules')];
 config.resolver.extraNodeModules = {
-  '@itsomkar30/react-native-liquidglass': libRoot,
+  '@itsomkar30/liquidglass': libRoot,
 };
 
 module.exports = config;

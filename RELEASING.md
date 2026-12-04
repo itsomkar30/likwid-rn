@@ -1,6 +1,6 @@
 # Releasing
 
-Published versions of `@itsomkar30/react-native-liquidglass` come from the `release` branch. Day-to-day work happens on feature branches merged into `main`.
+Published versions of `@itsomkar30/liquidglass` come from the `release` branch. Day-to-day work happens on feature branches merged into `main`.
 
 ## Flow
 
@@ -31,7 +31,7 @@ Published versions of `@itsomkar30/react-native-liquidglass` come from the `rele
 ## Rules
 
 - A version number can only be published once. To fix a bad release, publish a new version.
-- `npm unpublish` only works within 72 hours. Prefer `npm deprecate @itsomkar30/react-native-liquidglass@X.Y.Z "reason"`.
+- `npm unpublish` only works within 72 hours. Prefer `npm deprecate @itsomkar30/liquidglass@X.Y.Z "reason"`.
 - Every published version has a matching `vX.Y.Z` tag on GitHub.
 
 ## History

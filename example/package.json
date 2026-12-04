@@ -7,7 +7,7 @@
     "expo-status-bar": "~58.0.5",
     "react": "19.3.0",
     "react-native": "0.88.1",
-    "@itsomkar30/react-native-liquidglass": "file:.."
+    "@itsomkar30/liquidglass": "file:.."
   },
   "devDependencies": {
     "@types/react": "~19.3.0",

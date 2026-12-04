@@ -9,7 +9,7 @@ import {
   GlassSearchBar,
   GlassSwitch,
   type LiquidGlassType,
-} from '@itsomkar30/react-native-liquidglass';
+} from '@itsomkar30/liquidglass';
 import { BACKDROP_NAMES, type BackdropName } from '../Backdrops';
 import { ui } from './ui';
 

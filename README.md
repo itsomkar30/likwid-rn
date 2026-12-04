@@ -1,4 +1,4 @@
-# react-native-liquidglass
+# @itsomkar30/liquidglass
 
 iOS-style **liquid glass** for **React Native and Expo on Android**. Real-time AGSL shaders: refraction, blur, chromatic dispersion, rim light, a touch bulge, and a specular highlight that follows the phone's tilt. No image assets.
 
@@ -21,7 +21,7 @@ Same props, same layout on every tier. Nothing crashes on old devices.
 ## Install
 
 ```sh
-npm install @itsomkar30/react-native-liquidglass
+npm install @itsomkar30/liquidglass
 ```
 
 **Expo:** `npx expo prebuild` then `npx expo run:android` (or an EAS development build).
@@ -32,7 +32,7 @@ npm install @itsomkar30/react-native-liquidglass
 Wrap your screen in `LiquidGlassHost`. Whatever you pass as `background` is what the glass bends and blurs. Everything else goes on top.
 
 ```tsx
-import { LiquidGlassHost, GlassButton, GlassCard } from '@itsomkar30/react-native-liquidglass';
+import { LiquidGlassHost, GlassButton, GlassCard } from '@itsomkar30/liquidglass';
 
 export default function Screen() {
   return (

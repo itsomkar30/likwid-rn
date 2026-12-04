@@ -1,5 +1,5 @@
 {
-  "name": "@itsomkar30/react-native-liquidglass",
+  "name": "@itsomkar30/liquidglass",
   "version": "0.2.0",
   "description": "iOS-style liquid glass for React Native and Expo on Android: real-time AGSL refraction, blur, dispersion, rim light and gyro-driven specular highlights.",
   "main": "build/index.js",
