@@ -1,6 +1,7 @@
 import React from 'react';
 import { Platform, Text, View, type ColorValue, type StyleProp, type ViewStyle } from 'react-native';
 import { NativeGlassIcon } from './native';
+import { VectorIcon } from './platform/VectorIcon';
 import { toColorInt } from './style';
 
 /**
@@ -40,7 +41,7 @@ export interface GlassIconProps {
   style?: StyleProp<ViewStyle>;
 }
 
-/** Crisp vector icon drawn natively (no react-native-svg needed). Android; other platforms show a dot. */
+/** Crisp vector icon. Android: drawn natively. iOS: drawn with react-native-svg. Web: a dot. */
 export function GlassIcon({
   name,
   paths,
@@ -52,6 +53,11 @@ export function GlassIcon({
   style,
 }: GlassIconProps) {
   const data = paths ?? (name ? glassIconPaths[name] : []);
+  if (Platform.OS === 'ios') {
+    return (
+      <VectorIcon paths={data} size={size} color={color} strokeWidth={strokeWidth} viewBox={viewBox} filled={filled} style={style} />
+    );
+  }
   if (Platform.OS !== 'android') {
     return (
       <View style={[{ width: size, height: size, alignItems: 'center', justifyContent: 'center' }, style]}>
