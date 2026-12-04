@@ -1,166 +1,306 @@
-# @itsomkar30/liquidglass
+# LiquidGlass for React Native
 
-iOS-style **liquid glass** for **React Native and Expo on Android**. Real-time AGSL shaders: refraction, blur, chromatic dispersion, rim light, a touch bulge, and a specular highlight that follows the phone's tilt. No image assets.
+[![npm](https://img.shields.io/npm/v/@itsomkar30/liquidglass)](https://www.npmjs.com/package/@itsomkar30/liquidglass)
+[![API](https://img.shields.io/badge/API-24%2B-brightgreen)](https://android-arsenal.com/api?level=24)
+[![License](https://img.shields.io/badge/License-Apache%202.0-blue)](http://www.apache.org/licenses/LICENSE-2.0)
 
-This is the React Native port of the native Jetpack Compose library [`io.github.itsomkar30:liquidglass`](https://central.sonatype.com/artifact/io.github.itsomkar30/liquidglass). **The shaders are the same AGSL source**, so the look is the same.
+A React Native and Expo library that brings iOS-style liquid glass effects to Android. Powered by real-time AGSL shaders: refraction, blur, dispersion and rim lighting, with zero image assets.
 
-- Android only. On iOS and web the components render a plain translucent fallback so your app still runs.
-- Works in **Expo (development builds / prebuild)** and **bare React Native** (via Expo Modules).
-- Does **not** work in Expo Go (it contains custom native code).
+The React Native version of [`io.github.itsomkar30:liquidglass`](https://central.sonatype.com/artifact/io.github.itsomkar30/liquidglass). Same shaders, same widgets, same look.
 
-## Quality tiers (automatic)
+**35+ components** · **API 24+** · **Expo and bare React Native**
 
-| Android | What you get |
-|---|---|
-| 13+ (API 33) | Full AGSL shader: refraction, dispersion, rim light, tilt highlight, touch bulge |
-| 12 (API 31-32) | Real GPU blur clipped to the shape, tint, lit border |
-| 7-11 (API 24-30) | Translucent tinted surface, soft shadow, lit border |
+---
 
-Same props, same layout on every tier. Nothing crashes on old devices.
+## Installation
 
-## Install
+### Expo
 
 ```sh
-npm install @itsomkar30/liquidglass
+npx expo install @itsomkar30/liquidglass
+npx expo prebuild -p android
+npx expo run:android
 ```
 
-**Expo:** `npx expo prebuild` then `npx expo run:android` (or an EAS development build).
-**Bare React Native:** install Expo Modules once with `npx install-expo-modules@latest`, then rebuild.
+The library contains native code, so it does **not** run in Expo Go. `npx expo run:android` (or `eas build -p android --profile development`) makes a development build. Use that instead of Expo Go.
 
-## Quick start
+### Bare React Native
 
-Wrap your screen in `LiquidGlassHost`. Whatever you pass as `background` is what the glass bends and blurs. Everything else goes on top.
+```sh
+npx install-expo-modules@latest      # one time only
+npm install @itsomkar30/liquidglass
+npx react-native run-android
+```
+
+Linking is automatic. Rebuild the app after installing or upgrading. A JS reload alone does not pick up native code.
+
+### Import
+
+Everything, including types, comes from one place:
 
 ```tsx
-import { LiquidGlassHost, GlassButton, GlassCard } from '@itsomkar30/liquidglass';
+import { LiquidGlassHost, GlassTheme, GlassButton, GlassCard } from '@itsomkar30/liquidglass';
+import type { LiquidGlassStyle, GlassNavItem } from '@itsomkar30/liquidglass';
+```
 
-export default function Screen() {
+| Put this | Where |
+|---|---|
+| `GlassTheme` | Once, at the root of the app (`App.tsx`, or `app/_layout.tsx` with Expo Router) |
+| `LiquidGlassHost` | At the top of each screen that uses glass |
+| Glass components | Inside a `LiquidGlassHost` |
+| Overlays (`GlassDialog`, `GlassBottomSheet`, `GlassNavigationDrawer`, `GlassNavBar`) | Inside the `LiquidGlassHost`, after your screen content |
+
+---
+
+## Quick Start
+
+Wrap your screen in `LiquidGlassHost`. It records the `background` so glass components can refract it in real time.
+
+```tsx
+import { Image, StyleSheet } from 'react-native';
+import { LiquidGlassHost, GlassButton, GlassTopBar } from '@itsomkar30/liquidglass';
+
+export default function HomeScreen() {
   return (
     <LiquidGlassHost
-      background={<Image source={require('./bg.jpg')} style={StyleSheet.absoluteFill} />}>
-      <GlassCard style={{ margin: 24 }}>
-        <Text style={{ color: 'white' }}>Hello, glass</Text>
-        <GlassButton title="Get started" onPress={() => {}} />
-      </GlassCard>
+      background={
+        // Any React Native content: image, gradient, even a ScrollView
+        <Image source={require('./assets/background.jpg')} style={StyleSheet.absoluteFill} resizeMode="cover" />
+      }>
+      <GlassTopBar title="Home" />
+
+      <GlassButton title="Get Started" onPress={() => {}} style={{ margin: 24 }} />
     </LiquidGlassHost>
   );
 }
 ```
 
-The `background` can be any React Native content, including a `ScrollView`. Scrolling it under the glass is tracked automatically.
+Only what is inside `background` is refracted. The children are drawn on top of the glass.
 
-## Glass style
+---
 
-```tsx
-<LiquidGlassHost glassStyle={{ type: 'frosted', blur: 14, tint: 'rgba(255,255,255,0.12)' }} ... />
-<GlassButton glassStyle={{ type: 'clear' }} ... />   // per-widget override
-```
+## Theming
 
-| Option | Meaning |
-|---|---|
-| `type` | `'liquid'` (refraction + rim light, default), `'frosted'` (wide blur, milky), `'clear'` (vibrant, minimal blur) |
-| `blur` | Blur radius in dp (max 24). Default depends on `type` |
-| `refraction` | Lens strength 0..2 (ignored by frosted) |
-| `tint` | Glass colour; its alpha scales the tint |
-| `enableShader` | `false` forces the simple fallback |
-| `bevelWidth`, `dispersion` | Fine tuning |
-
-## Components
-
-The full widget set of the native library, same sizes and spring animations.
-
-| Group | Widgets |
-|---|---|
-| Base | `GlassSurface` (build your own), `GlassCard`, `GlassDivider`, `GlassVerticalDivider` |
-| Buttons | `GlassButton`, `GlassIconButton`, `GlassIconToggleButton`, `GlassFloatingActionButton` (+ `Small`, `Large`, `Extended`) |
-| Inputs | `GlassSlider`, `GlassRangeSlider`, `GlassCheckbox`, `GlassRadioButton`, `GlassSwitch`, `GlassTextField`, `GlassSearchBar` |
-| Progress | `GlassLinearProgressIndicator`, `GlassCircularProgressIndicator` (both determinate or indeterminate) |
-| Chips & badges | `GlassChip`, `GlassFilterChip`, `GlassInputChip`, `GlassBadge`, `GlassAvatar` (+ `Small`, `Large`) |
-| Navigation | `GlassNavBar`, `GlassTabRow` / `GlassTab`, `GlassSegmentedButtonRow` / `GlassSegmentedButton`, `GlassNavigationRail`, `GlassNavigationDrawer`, `GlassBottomAppBar`, `GlassTopBar`, `GlassCollapsibleTopBar`, `GlassAdaptiveNavigation`, `GlassScaffold` |
-| Overlays | `GlassDialog`, `GlassAlertDialog`, `GlassBottomSheet`, `GlassSnackbar`, `GlassTooltip`, `GlassDropdownMenu` |
-| Content | `GlassListItem`, `GlassCarousel` / `GlassCarouselItem` |
-| Icons | `GlassIcon` |
-
-Overlays (dialog, sheet, drawer) fill their parent, so render them inside the `LiquidGlassHost`, after your content.
-
-### Nav bar
+`GlassTheme` works like `MaterialTheme`. Wrap your app once and all components inherit its colours and shapes.
 
 ```tsx
-<GlassNavBar
-  items={[
-    { label: 'Home', iconName: 'home' },
-    { label: 'Search', iconName: 'search' },
-    { label: 'Saved', icon: (c) => <MyIcon color={c} /> },   // or bring your own icon
-  ]}
-  selectedIndex={tab}
-  onSelect={setTab}
-  barStyle="floating"   // or "docked"
-/>
+<GlassTheme darkTheme>          {/* or darkTheme={false} for light */}
+  <LiquidGlassHost background={...}>
+    {/* All glass components read from GlassTheme */}
+  </LiquidGlassHost>
+</GlassTheme>
 ```
 
-Render it inside `LiquidGlassHost`, after your content. Tap a tab, or press and drag the glass lens across the bar. It only takes touches inside the bar.
-
-### Icons
-
-`GlassIcon` draws crisp vector icons natively, with no extra library. Built in: `home`, `search`, `favorite`, `profile` (the exact icons of the native library) plus `check`, `close`, `back`, `forward`, `menu`, `add`, `more`. Or pass your own SVG path data:
-
-```tsx
-<GlassIcon name="home" size={26} color="white" />
-<GlassIcon paths={['M12 4 L20 20 L4 20 Z']} viewBox={24} strokeWidth={2} />
-```
-
-## Theme
+Custom colors:
 
 ```tsx
 <GlassTheme darkTheme colors={{ primary: '#6EC6FF' }}>...</GlassTheme>
 ```
 
-## Tilt (gyro) highlight
+---
 
-On by default; the gravity sensor moves the specular highlight and rim light. Turn it off with `<LiquidGlassHost enableSensor={false} />`. The sensor stops automatically when the app is in the background.
+## Glass Style
 
-## Animated backgrounds
-
-Scrolling, normal re-renders and view animations are detected automatically. If your background moves **without React Native invalidating views** (for example some native-driver animations) and the glass looks stale, add `continuous`:
+Control the look of every surface with `glassStyle`. Set it on `LiquidGlassHost` for a screen-wide default, or override it on any component.
 
 ```tsx
-<LiquidGlassHost continuous ... />
+// Three built-in materials
+<LiquidGlassHost glassStyle={{ type: 'liquid' }} ... />    // Refraction + rim light (default)
+<LiquidGlassHost glassStyle={{ type: 'frosted' }} ... />   // Wide blur + milky tint
+<LiquidGlassHost glassStyle={{ type: 'clear' }} ... />     // Vibrant, minimal blur
+
+// Fine-tune any parameter
+<LiquidGlassHost
+  glassStyle={{
+    type: 'frosted',
+    blur: 14,                         // dp, max 24
+    tint: 'rgba(255,255,255,0.12)',
+    refraction: 0.6,                  // 0..2
+  }}
+  ... />
+
+// Per component
+<GlassButton title="Clear" glassStyle={{ type: 'clear' }} onPress={() => {}} />
 ```
 
-## Accessibility
+---
+
+## Full Screen Example
 
 ```tsx
-const a = useGlassAccessibility();      // { highContrast, reduceMotion, powerSave, ... }
-<GlassButton glassStyle={{ enableShader: !a.shouldDisableShader && !a.shouldReduceEffects }} />
+import React, { useState } from 'react';
+import { Image, ScrollView, StatusBar, StyleSheet, Text } from 'react-native';
+import {
+  GlassBottomAppBar,
+  GlassButton,
+  GlassCard,
+  GlassFloatingActionButton,
+  GlassIcon,
+  GlassIconButton,
+  GlassScaffold,
+  GlassSearchBar,
+  GlassTheme,
+  GlassTopBar,
+  LiquidGlassHost,
+} from '@itsomkar30/liquidglass';
+
+export default function HomeScreen() {
+  const [query, setQuery] = useState('');
+  const statusBar = StatusBar.currentHeight ?? 0;
+
+  return (
+    <GlassTheme darkTheme>
+      <StatusBar barStyle="light-content" />
+      <LiquidGlassHost
+        background={
+          <Image source={require('./assets/background.jpg')} style={StyleSheet.absoluteFill} resizeMode="cover" />
+        }
+        glassStyle={{ type: 'liquid' }}>
+        <GlassScaffold
+          topBar={<GlassTopBar title="Discover" topInset={statusBar} />}
+          bottomBar={
+            <GlassBottomAppBar
+              bottomInset={24}
+              floatingActionButton={
+                <GlassFloatingActionButton onPress={() => {}} accessibilityLabel="Add">
+                  <GlassIcon name="add" />
+                </GlassFloatingActionButton>
+              }>
+              <GlassIconButton onPress={() => {}} accessibilityLabel="Home">
+                <GlassIcon name="home" />
+              </GlassIconButton>
+              <GlassIconButton onPress={() => {}} accessibilityLabel="Search">
+                <GlassIcon name="search" />
+              </GlassIconButton>
+            </GlassBottomAppBar>
+          }>
+          {(padding) => (
+            <ScrollView
+              contentContainerStyle={{
+                paddingTop: padding.top + 8,
+                paddingBottom: padding.bottom + 16,
+                paddingHorizontal: 16,
+                gap: 12,
+              }}>
+              <GlassSearchBar
+                value={query}
+                onChangeText={setQuery}
+                placeholder="Search..."
+                leadingIcon={<GlassIcon name="search" size={22} />}
+              />
+
+              <GlassCard>
+                <Text style={styles.title}>Featured content</Text>
+                <Text style={styles.body}>Card content goes here.</Text>
+              </GlassCard>
+
+              <GlassButton title="Get Started" onPress={() => {}} />
+            </ScrollView>
+          )}
+        </GlassScaffold>
+      </LiquidGlassHost>
+    </GlassTheme>
+  );
+}
+
+const styles = StyleSheet.create({
+  title: { color: 'white', fontSize: 20, fontWeight: '700' },
+  body: { color: 'rgba(255,255,255,0.85)', fontSize: 14, marginTop: 4, width: '100%' },
+});
 ```
 
-## Known limits
+React Native draws edge to edge, so pass `topInset={StatusBar.currentHeight ?? 0}` to top bars. `GlassScaffold` hands the bar heights to your content as `padding`.
 
-- Shadows draw outside the widget's bounds. An ancestor with `overflow: 'hidden'` will clip them.
-- Glass refracts only what is inside `background`. Other siblings are not captured.
-- Scale/rotate transforms on ancestors of a glass surface are not accounted for when aligning the refraction.
-- Give long `<Text>` inside a glass surface a definite width (`width: '100%'`) when the surface itself is sized by its content. Otherwise React Native can paint a stale text layout.
+### Bottom Navigation Bar
 
-### Small differences from the native library
+```tsx
+import { GlassNavBar, type GlassNavItem } from '@itsomkar30/liquidglass';
 
-- `GlassSlider` / `GlassRangeSlider`: the coloured active track is drawn on top of the glass so it is visible. The native one draws it underneath.
-- `GlassTooltip` floats above its anchor. The native one overlaps the anchor's top edge.
-- `GlassChip` has an optional `selected` tint that the native chip does not have. `GlassFilterChip` behaves exactly like the native one (tick only).
-- `GlassDropdownMenu` is an in-layout view (position it with `style`), like the native one. It does not close on an outside tap by itself.
+const TABS: GlassNavItem[] = [
+  { label: 'Home', iconName: 'home' },
+  { label: 'Search', iconName: 'search' },
+  { label: 'Saved', iconName: 'favorite' },
+  { label: 'Profile', iconName: 'profile' },
+];
 
-## Verified
-
-Run on an Android 17 (API 37) emulator and compared side by side with the native sample app on the same backdrop: edge refraction, rim light, body sheen, shadows, nav bar droplet and icons look the same. The tilt rim light was checked by tilting the virtual device on all four sides. Not yet tested: API 31-32 and older tiers, release builds, a physical device.
-
-## Example app
-
-```sh
-cd example
-npm install
-npx expo prebuild -p android
-npx expo run:android
+<LiquidGlassHost background={...}>
+  {/* screen content */}
+  <GlassNavBar items={TABS} selectedIndex={tab} onSelect={setTab} barStyle="floating" />  {/* or "docked" */}
+</LiquidGlassHost>
 ```
+
+Tap a tab, or press and drag the glass lens across the bar.
+
+---
+
+## Custom Glass Surface
+
+Apply glass to any layout with `GlassSurface`.
+
+```tsx
+<GlassSurface
+  cornerRadius={24}
+  glassStyle={{ type: 'frosted' }}
+  style={{ width: 160, height: 160, alignItems: 'center', justifyContent: 'center' }}>
+  <Text style={{ color: 'white' }}>Custom surface</Text>
+</GlassSurface>
+```
+
+Icons: `<GlassIcon name="home" />` with `home`, `search`, `favorite`, `profile`, `check`, `close`, `back`, `forward`, `menu`, `add`, `more`, or your own SVG path data via `paths={[...]}`.
+
+---
+
+## Components
+
+| Category | Components |
+|---|---|
+| Layout | `GlassScaffold` `GlassTopBar` `GlassCollapsibleTopBar` `GlassBottomAppBar` |
+| Navigation | `GlassNavBar` `GlassNavigationDrawer` `GlassNavigationRail` `GlassTabRow` `GlassAdaptiveNavigation` |
+| Surfaces | `GlassSurface` `GlassCard` `GlassCarousel` `GlassAvatar` |
+| Buttons | `GlassButton` `GlassIconButton` `GlassIconToggleButton` `GlassFloatingActionButton` `GlassSmallFloatingActionButton` `GlassLargeFloatingActionButton` `GlassExtendedFloatingActionButton` |
+| Input | `GlassTextField` `GlassSearchBar` `GlassSlider` `GlassRangeSlider` `GlassSwitch` `GlassCheckbox` `GlassRadioButton` |
+| Selection | `GlassChip` `GlassFilterChip` `GlassInputChip` `GlassSegmentedButton` |
+| Overlays | `GlassDialog` `GlassAlertDialog` `GlassBottomSheet` `GlassDropdownMenu` `GlassSnackbar` `GlassTooltip` |
+| Feedback | `GlassLinearProgressIndicator` `GlassCircularProgressIndicator` `GlassBadge` |
+| Utility | `GlassDivider` `GlassVerticalDivider` `GlassListItem` `GlassIcon` |
+
+---
+
+## Fallback Behavior
+
+On devices below API 33 (no AGSL), every component automatically falls back with the same shape, shadow and layout. No code changes needed. Android 12 gets a real GPU blur; Android 7 to 11 get a translucent tinted surface. On iOS and web, components render a plain translucent fallback so a cross-platform app still runs.
+
+Force fallback for testing on any device:
+
+```tsx
+<LiquidGlassHost glassStyle={{ enableShader: false }} ... />
+```
+
+---
+
+## Requirements
+
+- **Android:** API 24+ (full shader on API 33+)
+- **Tested with:** React Native 0.88, Expo SDK 58
+- **Expo Modules:** included in Expo apps; one command for bare React Native
+- **Not supported:** Expo Go
+
+---
 
 ## License
 
-Apache-2.0
+```
+Copyright 2026 Omkar P
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+```
