@@ -11,7 +11,9 @@ import {
   type StyleProp,
   type ViewStyle,
 } from 'react-native';
+import { springConfig } from './components/shared';
 import { GlassIcon, type GlassIconName } from './GlassIcon';
+import { GlassSurface } from './GlassSurface';
 import { useLiquidGlassStyle } from './LiquidGlassHost';
 import { NativeGlassNavBar, type BarRect } from './native';
 import { toColorInt } from './style';
@@ -92,14 +94,20 @@ export function GlassNavBar({
 
   if (Platform.OS !== 'android') {
     return (
-      <View style={styles.fallbackBar} pointerEvents="box-none">
-        {items.map((it, i) => (
-          <Pressable key={it.label} style={styles.item} onPress={() => onSelect(i)}>
-            {renderIcon(it, contentColor)}
-            {showLabels && <Text style={[styles.label, { color: contentColor }]}>{it.label}</Text>}
-          </Pressable>
-        ))}
-      </View>
+      <PortableNavBar
+        items={items}
+        selectedIndex={selectedIndex}
+        onSelect={onSelect}
+        type={type}
+        docked={barStyle === 'docked'}
+        tint={tint === 'white' ? undefined : tint}
+        contentColor={contentColor}
+        showLabels={showLabels}
+        barHeight={barHeight}
+        maxBarWidth={maxBarWidth}
+        enableShader={enableShader && (hostStyle.enableShader ?? true)}
+        bottomInset={bottomInset >= 0 ? bottomInset : DEFAULT_BOTTOM_INSET}
+      />
     );
   }
 
@@ -144,18 +152,110 @@ export function GlassNavBar({
   );
 }
 
+/** Space for the iPhone home indicator when no bottomInset is given. */
+const DEFAULT_BOTTOM_INSET = 24;
+
+interface PortableNavBarProps {
+  items: GlassNavItem[];
+  selectedIndex: number;
+  onSelect: (index: number) => void;
+  type: 'liquid' | 'frosted';
+  docked: boolean;
+  tint?: ColorValue;
+  contentColor: ColorValue;
+  showLabels: boolean;
+  barHeight: number;
+  maxBarWidth: number;
+  enableShader: boolean;
+  bottomInset: number;
+}
+
+/**
+ * iOS (and web) nav bar: a glass bar built on GlassSurface (Apple Liquid Glass on iOS 26+)
+ * with a highlight pill that springs to the selected tab. Tap to select.
+ */
+function PortableNavBar({
+  items,
+  selectedIndex,
+  onSelect,
+  type,
+  docked,
+  tint,
+  contentColor,
+  showLabels,
+  barHeight,
+  maxBarWidth,
+  enableShader,
+  bottomInset,
+}: PortableNavBarProps) {
+  const [width, setWidth] = useState(0);
+  const pos = useRef(new Animated.Value(selectedIndex)).current;
+  useEffect(() => {
+    Animated.spring(pos, { toValue: selectedIndex, ...springConfig(0.75, 380), useNativeDriver: true }).start();
+  }, [selectedIndex, pos]);
+
+  const slot = width / Math.max(items.length, 1);
+  const pad = 6;
+  return (
+    <View style={StyleSheet.absoluteFill} pointerEvents="box-none">
+      <View
+        pointerEvents="box-none"
+        style={[styles.portableWrap, docked ? styles.portableDocked : { left: 16, right: 16, bottom: bottomInset + 8 }]}>
+        <GlassSurface
+          cornerRadius={docked ? 0 : Infinity}
+          glassStyle={{ type, tint, enableShader }}
+          style={{
+            width: '100%',
+            maxWidth: docked ? undefined : maxBarWidth,
+            height: barHeight + (docked ? bottomInset : 0),
+            paddingBottom: docked ? bottomInset : 0,
+          }}>
+          <View style={styles.portableRow} onLayout={(e) => setWidth(e.nativeEvent.layout.width)}>
+            {width > 0 && (
+              <Animated.View
+                pointerEvents="none"
+                style={[
+                  styles.portablePill,
+                  {
+                    top: pad,
+                    bottom: pad,
+                    width: slot - pad * 2,
+                    borderRadius: (barHeight - pad * 2) / 2,
+                    transform: [{ translateX: pos.interpolate({ inputRange: [0, 1], outputRange: [pad, slot + pad] }) }],
+                  },
+                ]}
+              />
+            )}
+            {items.map((it, i) => {
+              const on = i === selectedIndex;
+              return (
+                <Pressable
+                  key={it.label}
+                  style={[styles.item, { opacity: on ? 1 : 0.72 }]}
+                  onPress={() => onSelect(i)}
+                  accessibilityRole="tab"
+                  accessibilityState={{ selected: on }}
+                  accessibilityLabel={it.label}>
+                  {renderIcon(it, contentColor)}
+                  {showLabels && (
+                    <Text style={[styles.label, { color: contentColor, fontWeight: on ? '700' : '500' }]}>{it.label}</Text>
+                  )}
+                </Pressable>
+              );
+            })}
+          </View>
+        </GlassSurface>
+      </View>
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
   row: { position: 'absolute', flexDirection: 'row' },
   item: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   label: { fontSize: 11, fontWeight: '500', marginTop: 2 },
-  fallbackBar: {
-    position: 'absolute',
-    left: 16,
-    right: 16,
-    bottom: 18,
-    height: 64,
-    flexDirection: 'row',
-    borderRadius: 32,
-    backgroundColor: 'rgba(255,255,255,0.18)',
-  },
+  portableWrap: { position: 'absolute', alignItems: 'center' },
+  portableDocked: { left: 0, right: 0, bottom: 0 },
+  portableRow: { flex: 1, flexDirection: 'row' },
+  portablePill: { position: 'absolute', left: 0, backgroundColor: 'rgba(255,255,255,0.16)' },
 });

@@ -1,5 +1,5 @@
 import type { ComponentType, ReactNode } from 'react';
-import type { NativeSyntheticEvent, StyleProp, ViewProps, ViewStyle } from 'react-native';
+import { Platform, type NativeSyntheticEvent, type StyleProp, type ViewProps, type ViewStyle } from 'react-native';
 import { requireNativeViewManager, requireNativeModule } from 'expo-modules-core';
 
 /** Props the native GlassSurface understands (all sizes in dp, colors as signed ARGB ints). */
@@ -50,14 +50,23 @@ export interface NativeNavBarProps extends ViewProps {
 
 const MODULE = 'LiquidGlass';
 
+/**
+ * The native views exist only on Android. Elsewhere (iOS, web) every component takes its
+ * own non-native path, so these are never rendered; a stub avoids touching missing views.
+ */
+function nativeView<P extends object>(name: string): ComponentType<P> {
+  if (Platform.OS !== 'android') return (() => null) as ComponentType<P>;
+  return requireNativeViewManager<P>(MODULE, name);
+}
+
 export const NativeLiquidGlassHost: ComponentType<NativeHostProps> =
-  requireNativeViewManager<NativeHostProps>(MODULE, 'LiquidGlassHost');
+  nativeView<NativeHostProps>('LiquidGlassHost');
 export const NativeGlassSource: ComponentType<ViewProps> =
-  requireNativeViewManager<ViewProps>(MODULE, 'GlassSource');
+  nativeView<ViewProps>('GlassSource');
 export const NativeGlassSurface: ComponentType<NativeGlassSurfaceProps> =
-  requireNativeViewManager<NativeGlassSurfaceProps>(MODULE, 'GlassSurface');
+  nativeView<NativeGlassSurfaceProps>('GlassSurface');
 export const NativeGlassNavBar: ComponentType<NativeNavBarProps> =
-  requireNativeViewManager<NativeNavBarProps>(MODULE, 'GlassNavBar');
+  nativeView<NativeNavBarProps>('GlassNavBar');
 
 export interface NativeGlassIconProps extends ViewProps {
   paths: string[];
@@ -67,7 +76,7 @@ export interface NativeGlassIconProps extends ViewProps {
   filled: boolean;
 }
 export const NativeGlassIcon: ComponentType<NativeGlassIconProps> =
-  requireNativeViewManager<NativeGlassIconProps>(MODULE, 'GlassIcon');
+  nativeView<NativeGlassIconProps>('GlassIcon');
 
 export interface LiquidGlassNativeModule {
   apiLevel: number;

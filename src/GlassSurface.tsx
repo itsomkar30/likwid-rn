@@ -2,7 +2,9 @@ import React, { type ReactNode } from 'react';
 import { Platform, View, type StyleProp, type ViewStyle } from 'react-native';
 import { useLiquidGlassStyle } from './LiquidGlassHost';
 import { NativeGlassSurface } from './native';
+import { AppleGlass } from './platform/AppleGlass';
 import { toNativeStyle, toColorInt, type LiquidGlassStyle } from './style';
+import { useGlassTheme } from './theme';
 
 export interface GlassSurfaceProps {
   /** Corner radius in dp. Infinity (default) makes a pill / circle. */
@@ -28,6 +30,7 @@ export interface GlassSurfaceProps {
  * children sharp on top.
  *
  * Android 13+: full AGSL shader. Android 12: GPU blur. Older: translucent tint.
+ * iOS 26+: Apple Liquid Glass. Older iOS: Apple system blur. Web: translucent tint.
  */
 export function GlassSurface({
   cornerRadius = Infinity,
@@ -42,6 +45,25 @@ export function GlassSurface({
 }: GlassSurfaceProps) {
   const hostStyle = useLiquidGlassStyle();
   const merged: LiquidGlassStyle = { ...hostStyle, ...glassStyle };
+
+  const { darkTheme } = useGlassTheme();
+
+  if (Platform.OS === 'ios') {
+    return (
+      <AppleGlass
+        type={merged.type ?? 'liquid'}
+        cornerRadius={cornerRadius}
+        tint={merged.tint}
+        enableShader={merged.enableShader ?? true}
+        interactive={touchFeedback || pressScale}
+        darkTheme={darkTheme}
+        style={style}
+        testID={testID}
+        accessibilityLabel={accessibilityLabel}>
+        {children}
+      </AppleGlass>
+    );
+  }
 
   if (Platform.OS !== 'android') {
     const radius = Number.isFinite(cornerRadius) ? cornerRadius : 9999;

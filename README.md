@@ -4,11 +4,11 @@
 [![API](https://img.shields.io/badge/API-24%2B-brightgreen)](https://android-arsenal.com/api?level=24)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue)](http://www.apache.org/licenses/LICENSE-2.0)
 
-A React Native and Expo library that brings iOS-style liquid glass effects to Android. Powered by real-time AGSL shaders: refraction, blur, dispersion and rim lighting, with zero image assets.
+A React Native and Expo library that brings iOS-style liquid glass effects to Android and iOS. On Android it is powered by real-time AGSL shaders (refraction, blur, dispersion and rim lighting, with zero image assets). On iOS it uses Apple's own Liquid Glass.
 
 The React Native version of [`io.github.itsomkar30:liquidglass`](https://central.sonatype.com/artifact/io.github.itsomkar30/liquidglass). Same shaders, same widgets, same look.
 
-**35+ components** · **API 24+** · **Expo and bare React Native**
+**35+ components** · **Android API 24+ and iOS** · **Expo and bare React Native**
 
 ---
 
@@ -18,18 +18,24 @@ The React Native version of [`io.github.itsomkar30:liquidglass`](https://central
 
 ```sh
 npx expo install @itsomkar30/liquidglass
-npx expo prebuild -p android
-npx expo run:android
+
+# iOS support (Apple Liquid Glass + icons). Skip if your app is Android only.
+npx expo install expo-glass-effect expo-blur react-native-svg
+
+npx expo prebuild
+npx expo run:android      # or: npx expo run:ios  (needs a Mac)
 ```
 
-The library contains native code, so it does **not** run in Expo Go. `npx expo run:android` (or `eas build -p android --profile development`) makes a development build. Use that instead of Expo Go.
+The library contains native code, so it does **not** run in Expo Go. `npx expo run:android` / `run:ios` (or `eas build --profile development`) makes a development build. Use that instead of Expo Go. Without a Mac, build for iOS in the cloud with `eas build -p ios`.
 
 ### Bare React Native
 
 ```sh
 npx install-expo-modules@latest      # one time only
 npm install @itsomkar30/liquidglass
-npx react-native run-android
+npm install expo-glass-effect expo-blur react-native-svg   # for iOS
+cd ios && pod install && cd ..                              # for iOS
+npx react-native run-android         # or: npx react-native run-ios
 ```
 
 Linking is automatic. Rebuild the app after installing or upgrading. A JS reload alone does not pick up native code.
@@ -268,7 +274,17 @@ Icons: `<GlassIcon name="home" />` with `home`, `search`, `favorite`, `profile`,
 
 ## Fallback Behavior
 
-On devices below API 33 (no AGSL), every component automatically falls back with the same shape, shadow and layout. No code changes needed. Android 12 gets a real GPU blur; Android 7 to 11 get a translucent tinted surface. On iOS and web, components render a plain translucent fallback so a cross-platform app still runs.
+On devices below API 33 (no AGSL), every component automatically falls back with the same shape, shadow and layout. No code changes needed. Android 12 gets a real GPU blur; Android 7 to 11 get a translucent tinted surface.
+
+On iOS the same components use Apple's materials:
+
+| | iOS 26+ | iOS 16.4-18 |
+|---|---|---|
+| `liquid` (default) | Apple Liquid Glass (regular) | Apple system blur |
+| `clear` | Apple Liquid Glass (clear) | Apple system blur, lighter |
+| `frosted` | Apple frosted material | Apple frosted material |
+
+Icons are the same vector shapes on both platforms. The nav bar on iOS is a glass bar with a sliding highlight (tap to switch; the drag-the-lens gesture is Android only). On web, components render a plain translucent fallback.
 
 Force fallback for testing on any device:
 
@@ -281,6 +297,7 @@ Force fallback for testing on any device:
 ## Requirements
 
 - **Android:** API 24+ (full shader on API 33+)
+- **iOS:** 16.4+ (Apple Liquid Glass on iOS 26+), with `expo-glass-effect`, `expo-blur` and `react-native-svg` installed
 - **Tested with:** React Native 0.88, Expo SDK 58
 - **Expo Modules:** included in Expo apps; one command for bare React Native
 - **Not supported:** Expo Go
